@@ -7,6 +7,7 @@
 - Product links are affiliate links (Awin / AliExpress US); StyleVault may earn a commission at no extra cost to the buyer.
 - Contact: hello@stylevaultdeals.com
 - Sitemap: https://stylevaultdeals.com/sitemap.xml
+- RSS feed (full text): https://stylevaultdeals.com/feed.xml
 
 ## Collections
 
