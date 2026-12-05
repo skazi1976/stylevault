@@ -167,6 +167,7 @@ location.href="/?q="+encodeURIComponent(q).replace(/%20/g,"+")+"&utm_source=find
 <ul>
 <li><b>Searches and clicks.</b> When you search or open a listing, we record the search words, the listing, the time, your country (from your connection, not your exact location) and the kind of device. A random id kept in your browser groups one visit's events together. It is not linked to your identity.</li>
 <li><b>Google Analytics.</b> We use Google Analytics to count visits and pages. Google's own <a href="https://policies.google.com/privacy" rel="noopener">privacy policy</a> applies.</li>
+<li><b>Microsoft Clarity.</b> We use Microsoft Clarity to see how visitors use the pages (clicks, scrolling and anonymised session replays), so we can fix what is hard to use. Text you type is masked. Microsoft's <a href="https://privacy.microsoft.com/privacystatement" rel="noopener">privacy statement</a> applies.</li>
 <li><b>Calculators.</b> The cap size, length and delivered-price calculators run in your browser. What you type there is not sent to us.</li>
 </ul>
 <h2>When you click a listing</h2>
