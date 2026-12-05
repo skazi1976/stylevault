@@ -38,6 +38,15 @@ const CLIENTS = [["claude", "claude"], ["anthropic", "claude"], ["chatgpt", "cha
   ["gemini", "gemini"], ["google", "google"], ["perplexity", "perplex"], ["mistral", "mistral"], ["smithery", "smithery"],
   ["glama", "glama"], ["n8n", "n8n"], ["zapier", "zapier"], ["python", "python"], ["node", "node"], ["curl", "curl"],
   ["mozilla", "browser"]];
+// 2026-12-05: guide calls are logged on the hair worker's /track so they show in the StyleVault section of its
+// dashboard (search_wigs is logged by /api/wigs itself as type "api", title "sv:sv<client>"). Fire-and-forget.
+const TRACK_URL = "https://ae-hair-search.ohadf1976.workers.dev/track";
+function logCall(ctx, tool, client, q) {
+  const p = fetch(TRACK_URL, { method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ type: "mcp", title: "sv:" + tool + ":" + client, q: String(q || "").slice(0, 80) }) }).catch(() => {});
+  if (ctx && ctx.wait) ctx.wait(p);
+}
+
 function clientTag(request) {
   const ua = String(request.headers.get("User-Agent") || "").toLowerCase();
   const hit = CLIENTS.find(([k]) => ua.includes(k));
@@ -273,10 +282,12 @@ async function handle(msg, client, ctx) {
         }
         if (name === GUIDES_TOOL.name) {
           const r = searchGuides(a);
+          logCall(ctx, "guides", client, r.query + (r.language ? " [" + r.language + "]" : ""));
           return ok({ content: [{ type: "text", text: guidesText(r) }], structuredContent: r, isError: false });
         }
         if (name === GET_GUIDE_TOOL.name) {
           const g = await getGuide(a, ctx.env, ctx.origin);
+          logCall(ctx, "read", client, String(g.url || a.url || "").replace(/^https?:\/\/[^/]+/, ""));
           return ok({ content: [{ type: "text", text: g.markdown }], structuredContent: g, isError: false });
         }
       } catch (e) {
@@ -330,7 +341,7 @@ export async function onRequest(context) {
     return json({ jsonrpc: "2.0", id: null, error: { code: -32700, message: "Parse error" } }, 400);
   }
   const client = clientTag(request);
-  const ctx = { env: context.env, origin: new URL(request.url).origin };
+  const ctx = { env: context.env, origin: new URL(request.url).origin, wait: (p) => context.waitUntil(p) };
   if (Array.isArray(body)) {
     const out = (await Promise.all(body.map((m) => handle(m, client, ctx)))).filter(Boolean);
     return out.length ? json(out) : new Response(null, { status: 202, headers: CORS });
