@@ -163,9 +163,9 @@
   if (!get() && europe()) bar();
 })();
 
-// 2026-12-05 phones: keep the search bar pinned under the header once it scrolls out of view.
+// 2026-12-05 phones: keep the search bar pinned under the header once it scrolls out of view (home + /wigs/ pages).
 (function () {
-  var form = document.getElementById("search-form");
+  var form = document.getElementById("search-form") || document.getElementById("wig-search");
   if (!form || !window.matchMedia) return;
   var mq = window.matchMedia("(max-width: 860px)");
   var header = document.querySelector(".top");

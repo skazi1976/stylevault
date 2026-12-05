@@ -147,6 +147,7 @@ def build(b):
 <section class="page"><div class="wrap">
 {b.crumbs([("Wig prices by style", "/wigs/"), (s["name"], None)])}
 <h1>{s["name"]}{": what each length costs" if has_px else ""}</h1>
+<form id="wig-search" class="search" role="search" action="/" method="get"><label for="q" class="skip">Search wigs</label><input id="q" name="q" type="search" placeholder="Try “{s["q"]}”" autocomplete="off" enterkeyhint="search"><button type="submit">Search</button></form>
 <div class="prose">
 <p id="px-answer" class="answer">{"Prices for each length are read from AliExpress every day." if has_px else ""}</p>
 <p>{html.escape(s["intro"])}</p>
@@ -177,6 +178,7 @@ def build(b):
 <section class="page"><div class="wrap">
 {b.crumbs([("Wig prices by style", None)])}
 <h1>Human hair wig prices by style and length</h1>
+<form id="wig-search" class="search" role="search" action="/" method="get"><label for="q" class="skip">Search wigs</label><input id="q" name="q" type="search" placeholder="Try “30 inch body wave” or “613 bob”" autocomplete="off" enterkeyhint="search"><button type="submit">Search</button></form>
 <p class="lede prose">A wig listing shows the price of its shortest length. Here is what each style really costs at the lengths people buy, read every day from the best-selling listings on AliExpress.</p>
 <div class="styles">{tiles}</div>
 <p class="small">More styles: {more}</p>
