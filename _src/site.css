@@ -252,3 +252,6 @@ th { font-weight: 700; background: var(--surface); }
   .skel { border-radius: 8px; }
 }
 @media (max-width: 340px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* hair loss guides: row of search buttons (2026-12-05) */
+.btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }

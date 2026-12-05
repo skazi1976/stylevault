@@ -134,6 +134,7 @@ def build(b):
 <h1>Wig buying guides</h1>
 <p class="lede prose">Plain answers to the questions a wig listing leaves open. Written for buying a human hair wig online from abroad.</p>
 <div class="tiles">{tiles}
+<a class="tile" href="/hair-loss/"><b>Hair loss: wigs for cancer treatment and alopecia</b><span>Timing, fit, grip and scalp care, and what insurance pays by country.</span></a>
 <a class="tile" href="/delivery/"><b>Delivery, duty and VAT by country</b><span>What you pay at checkout and at the door, with official sources.</span></a>
 </div></div>"""
     b.add("/guides/", "guides/index.html", "guides", "Wig buying guides: listings, lace, density, delivery",

@@ -16,20 +16,54 @@ CHECKED = "5 December 2026"
 CHECKED_ISO = "2026-12-05"
 
 NAV = [("/", "Search", "home"), ("/finder", "Wig finder", "finder"), ("/tools/", "Tools", "tools"),
-       ("/wigs/", "Prices", "wigs"), ("/guides/", "Guides", "guides"), ("/delivery/", "Delivery & tax", "delivery")]
+       ("/wigs/", "Prices", "wigs"), ("/guides/", "Guides", "guides"), ("/hair-loss/", "Hair loss", "hl"),
+       ("/delivery/", "Delivery & tax", "delivery")]
 
 
-def head(path, title, desc, schema, noindex=False):
+# Other languages (2026-12-05): the chrome around a page. English keeps the strings in the templates below.
+UI = {
+    "de": dict(skip="Zum Inhalt springen", info1="AliExpress-Perückenpreise live für Ihr Land", info2="Kostenlose Rechner für Endpreis, Kopfumfang und Länge",
+               nav=[("/", "Suche"), ("/wigs/", "Preise"), ("/de/haarausfall/", "Haarausfall-Ratgeber"), ("/delivery/", "Zoll & Steuern")], home="Start",
+               questions="Häufige Fragen", updated="Aktualisiert", menu="Menü",
+               about="Eine Suchmaschine für Echthaarperücken auf AliExpress, mit Rechnern und verständlichen Ratgebern. Wir sind nicht AliExpress und verkaufen keine Perücken.",
+               earn="Produktlinks führen direkt zu AliExpress. Wenn Sie kaufen, zahlt AliExpress uns eventuell eine Provision; Ihr Preis bleibt gleich."),
+    "fr": dict(skip="Aller au contenu", info1="Prix des perruques AliExpress en direct pour votre pays", info2="Outils gratuits : prix livré, tour de tête, longueur",
+               nav=[("/", "Recherche"), ("/wigs/", "Prix"), ("/fr/chute-cheveux/", "Guides chute de cheveux"), ("/delivery/", "Douane et TVA")], home="Accueil",
+               questions="Questions fréquentes", updated="Mis à jour le", menu="Menu",
+               about="Un moteur de recherche de perruques en cheveux humains vendues sur AliExpress, avec des outils et des guides clairs. Nous ne sommes pas AliExpress et nous ne vendons pas de perruques.",
+               earn="Les liens produits mènent directement à AliExpress. Si vous achetez, AliExpress peut nous verser une commission ; votre prix ne change pas."),
+    "es": dict(skip="Ir al contenido", info1="Precios de pelucas de AliExpress en directo para tu país", info2="Herramientas gratis: precio final, talla de gorro y largo",
+               nav=[("/", "Buscar"), ("/wigs/", "Precios"), ("/es/caida-cabello/", "Guías de caída del cabello"), ("/delivery/", "Aduanas e IVA")], home="Inicio",
+               questions="Preguntas frecuentes", updated="Actualizado el", menu="Menú",
+               about="Un buscador de pelucas de cabello humano que se venden en AliExpress, con herramientas y guías claras. No somos AliExpress y no vendemos pelucas.",
+               earn="Los enlaces de productos llevan directamente a AliExpress. Si compras, AliExpress puede pagarnos una comisión; tu precio es el mismo."),
+    "pt": dict(skip="Ir para o conteúdo", info1="Preços de perucas do AliExpress ao vivo para o seu país", info2="Ferramentas grátis: preço final, tamanho da touca e comprimento",
+               nav=[("/", "Buscar"), ("/wigs/", "Preços"), ("/pt/queda-de-cabelo/", "Guias de queda de cabelo"), ("/delivery/", "Impostos")], home="Início",
+               questions="Perguntas frequentes", updated="Atualizado em", menu="Menu",
+               about="Um buscador de perucas de cabelo humano vendidas no AliExpress, com ferramentas e guias claros. Não somos o AliExpress e não vendemos perucas.",
+               earn="Os links de produtos levam direto ao AliExpress. Se você comprar, o AliExpress pode nos pagar uma comissão; o seu preço é o mesmo."),
+    "nl": dict(skip="Naar de inhoud", info1="Live AliExpress-pruikprijzen voor uw land", info2="Gratis tools: eindprijs, hoofdomtrek en lengte",
+               nav=[("/", "Zoeken"), ("/wigs/", "Prijzen"), ("/nl/haaruitval/", "Gidsen haaruitval"), ("/delivery/", "Douane en btw")], home="Home",
+               questions="Veelgestelde vragen", updated="Bijgewerkt op", menu="Menu",
+               about="Een zoekmachine voor pruiken van echt haar die op AliExpress worden verkocht, met tools en duidelijke gidsen. Wij zijn niet AliExpress en verkopen geen pruiken.",
+               earn="Productlinks gaan direct naar AliExpress. Als u koopt, kan AliExpress ons een commissie betalen; uw prijs blijft gelijk."),
+}
+OG_LOCALE = {"en": "en_US", "de": "de_DE", "fr": "fr_FR", "es": "es_ES", "pt": "pt_BR", "nl": "nl_NL"}
+
+
+def head(path, title, desc, schema, noindex=False, lang="en", alternates=None):
     canon = SITE + path
     ld = "".join('<script type="application/ld+json">%s</script>' % json.dumps(s, ensure_ascii=False) for s in schema)
+    alt = "".join(f'\n<link rel="alternate" hreflang="{h}" href="{SITE + p}">' for h, p in (alternates or []))
+    loc = "" if lang == "en" else f'\n<meta property="og:locale" content="{OG_LOCALE.get(lang, lang)}">'
     return f"""<!DOCTYPE html>
-<html lang="en">
+<html lang="{lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(desc)}">
-<link rel="canonical" href="{canon}">
+<link rel="canonical" href="{canon}">{alt}{loc}
 <meta name="robots" content="{'noindex' if noindex else 'index, follow, max-image-preview:large'}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="StyleVault">
@@ -57,7 +91,17 @@ def head(path, title, desc, schema, noindex=False):
 </head>"""
 
 
-def header(active):
+def header(active, lang="en"):
+    if lang != "en":
+        u = UI[lang]
+        links = "".join(f'<a href="{h}"{" aria-current=\"page\"" if active == "hl" and h.count("/") > 2 else ""}>{t}</a>' for h, t in u["nav"])
+        return f"""<a class="skip" href="#main">{u["skip"]}</a>
+<div class="infobar"><div class="wrap"><span>{u["info1"]}</span><span class="dot" aria-hidden="true">·</span><span class="more">{u["info2"]}</span></div></div>
+<header class="top"><div class="wrap">
+<a class="brand" href="/" aria-label="StyleVault"><picture><source srcset="/img/logo.webp" type="image/webp"><img src="/img/logo.png" alt="StyleVault wig finder" width="158" height="60"></picture></a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">{u["menu"]}</button>
+<nav class="nav" id="nav" aria-label="Main">{links}</nav>
+</div></header>"""
     links = "".join(f'<a href="{h}"{" aria-current=\"page\"" if k == active else ""}>{t}</a>' for h, t, k in NAV)
     return f"""<a class="skip" href="#main">Skip to content</a>
 <div class="infobar"><div class="wrap"><span>Live AliExpress wig prices for your country</span><span class="dot" aria-hidden="true">·</span><span class="more">Free delivered-price, cap size and length tools</span></div></div>
@@ -79,13 +123,29 @@ FOOT = f"""<footer class="foot"><div class="wrap cols">
 </html>"""
 
 
-def crumbs(items):
-    parts = ['<a href="/">Home</a>'] + [f'<a href="{h}">{t}</a>' if h else html.escape(t) for t, h in items]
+def foot(lang):
+    if lang == "en":
+        return FOOT
+    u = UI[lang]
+    nav = "".join(f'<a href="{h}">{t}</a>' for h, t in u["nav"])
+    return f"""<footer class="foot"><div class="wrap cols">
+<div><img class="foot-logo" src="/img/logo.png" alt="StyleVault wig finder" width="132" height="50" loading="lazy">{u["about"]}</div>
+<div><b>StyleVault</b>{nav}</div>
+<div><b>&nbsp;</b><a href="/guides/">Guides (English)</a><a href="/about">About</a><a href="/privacy">Privacy</a></div>
+<div><b>AliExpress</b>{u["earn"]} <a href="mailto:hello@stylevaultdeals.com" style="display:inline">hello@stylevaultdeals.com</a></div>
+</div></footer>
+<script src="/js/site.js?v=5" defer></script>
+</body>
+</html>"""
+
+
+def crumbs(items, lang="en"):
+    parts = ['<a href="/">' + ("Home" if lang == "en" else UI[lang]["home"]) + '</a>'] + [f'<a href="{h}">{t}</a>' if h else html.escape(t) for t, h in items]
     return '<nav class="crumbs" aria-label="Breadcrumb">' + " › ".join(parts) + "</nav>"
 
 
-def crumb_ld(items):
-    el = [{"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"}]
+def crumb_ld(items, lang="en"):
+    el = [{"@type": "ListItem", "position": 1, "name": "Home" if lang == "en" else UI[lang]["home"], "item": SITE + "/"}]
     for i, (t, h) in enumerate(items, 2):
         e = {"@type": "ListItem", "position": i, "name": t}
         if h: e["item"] = SITE + h
@@ -98,12 +158,12 @@ def faq_ld(faq):
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}
 
 
-def faq_html(faq):
-    return "<h2>Questions</h2>" + "".join(f"<h3>{html.escape(q)}</h3><p>{html.escape(a)}</p>" for q, a in faq)
+def faq_html(faq, lang="en"):
+    return "<h2>" + ("Questions" if lang == "en" else UI[lang]["questions"]) + "</h2>" + "".join(f"<h3>{html.escape(q)}</h3><p>{html.escape(a)}</p>" for q, a in faq)
 
 
-def article_ld(path, title, desc):
-    return {"@context": "https://schema.org", "@type": "Article", "headline": title, "description": desc,
+def article_ld(path, title, desc, lang="en"):
+    return {"@context": "https://schema.org", "@type": "Article", "headline": title, "description": desc, "inLanguage": lang,
             "dateModified": CHECKED_ISO, "datePublished": CHECKED_ISO, "mainEntityOfPage": SITE + path,
             "author": {"@type": "Organization", "name": "StyleVault", "url": SITE + "/about"},
             "publisher": {"@type": "Organization", "name": "StyleVault", "url": SITE + "/"}}
@@ -112,9 +172,9 @@ def article_ld(path, title, desc):
 PAGES = []   # (path, file, html)
 
 
-def add(path, file, page_id, title, desc, body, schema=(), noindex=False):
-    doc = head(path, title, desc, list(schema), noindex) + f'\n<body data-page="{page_id}">\n' + header(page_id.split(":")[0]) + \
-        f'\n<main id="main">{body}</main>\n' + FOOT
+def add(path, file, page_id, title, desc, body, schema=(), noindex=False, lang="en", alternates=None):
+    doc = head(path, title, desc, list(schema), noindex, lang, alternates) + f'\n<body data-page="{page_id}">\n' + header(page_id.split(":")[0], lang) + \
+        f'\n<main id="main">{body}</main>\n' + foot(lang)
     PAGES.append((path, file, doc, noindex))
 
 
@@ -136,7 +196,7 @@ def write_all():
 
 
 if __name__ == "__main__":
-    import pages_main, pages_guides, pages_delivery, pages_tools, pages_styles
-    for m in (pages_main, pages_tools, pages_guides, pages_delivery, pages_styles):
+    import pages_main, pages_guides, pages_delivery, pages_tools, pages_styles, pages_health
+    for m in (pages_main, pages_tools, pages_guides, pages_delivery, pages_styles, pages_health):
         m.build(sys.modules[__name__])
     write_all()
