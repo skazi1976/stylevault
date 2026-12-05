@@ -104,5 +104,9 @@
     var a = e.target.closest && e.target.closest("a.card");
     if (a) track({ type: "click", pid: a.getAttribute("data-pid"), title: a.getAttribute("data-t"), q: input.value || DEFAULT_Q });
   });
-  run(qs.get("q") || "", false);
+  // the server already wrote these results into the page (functions/index.js): keep them, do not fetch twice
+  var q0 = String(qs.get("q") || "").replace(/\s+/g, " ").trim().slice(0, 80);
+  if (grid.getAttribute("data-ssr-q") && grid.getAttribute("data-ssr-q") === (q0 || DEFAULT_Q) && grid.querySelector("a.card")) {
+    input.value = q0;
+  } else run(q0, false);
 })();
