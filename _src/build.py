@@ -193,6 +193,8 @@ def write_all():
         "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{CHECKED_ISO}</lastmod></url>\n" for u in urls) + "</urlset>\n"
     open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8", newline="\n").write(sm)
     print(len(PAGES), "pages,", len(urls), "in sitemap")
+    import mcp_index
+    mcp_index.write(PAGES, ROOT)
 
 
 if __name__ == "__main__":
