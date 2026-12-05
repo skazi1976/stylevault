@@ -73,7 +73,7 @@
       track({ type: "search", q: q, title: "sv:" + PAGE });
     }
     var term = /\bwig|\bunit\b|\bbob\b|\bfrontal|\bclosure/i.test(q) ? q : q + " wig";
-    fetch(API + "/search?q=" + encodeURIComponent(term))
+    fetch(API + "/search?acct=sv&q=" + encodeURIComponent(term))
       .then(function (r) { return r.json(); })
       .then(function (d) {
         if (my !== seq) return;
