@@ -268,3 +268,11 @@ th { font-weight: 700; background: var(--surface); }
 .sv-consent-no { background: transparent; color: #f3ece2; border: 1px solid #6b604f; }
 .sv-consent-yes { background: var(--gold); color: #14100a; border: 1px solid var(--gold); }
 .sv-consent button:focus-visible, .sv-consent a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+/* 2026-12-05 phones and tablets: the home search bar stays pinned under the header (site.js moves it) */
+.search-ph { height: 0; }
+@media (max-width: 860px) {
+  .search.is-fixed { position: fixed; left: 0; right: 0; z-index: 4; margin: 0; max-width: none; padding: 8px 12px;
+    background: var(--ground); border-bottom: 1px solid var(--line); box-shadow: 0 6px 14px rgba(20, 17, 16, .10); }
+  #grid, .results-head { scroll-margin-top: 140px; }
+}

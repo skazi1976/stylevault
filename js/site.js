@@ -162,3 +162,38 @@
   if (btn) btn.addEventListener("click", function () { try { localStorage.removeItem(KEY); } catch (e) {} bar(); });
   if (!get() && europe()) bar();
 })();
+
+// 2026-12-05 phones: keep the search bar pinned under the header once it scrolls out of view.
+(function () {
+  var form = document.getElementById("search-form");
+  if (!form || !window.matchMedia) return;
+  var mq = window.matchMedia("(max-width: 860px)");
+  var header = document.querySelector(".top");
+  var ph = document.createElement("div");
+  ph.className = "search-ph";
+  ph.setAttribute("aria-hidden", "true");
+  form.parentNode.insertBefore(ph, form);
+  var on = false, ticking = false;
+  function update() {
+    ticking = false;
+    var hb = header ? Math.max(0, Math.round(header.getBoundingClientRect().bottom)) : 0;
+    var fix = mq.matches && ph.getBoundingClientRect().top < hb;
+    if (fix !== on) {
+      if (fix) {
+        var cs = getComputedStyle(form);
+        ph.style.height = (form.getBoundingClientRect().height + parseFloat(cs.marginTop) + parseFloat(cs.marginBottom)) + "px";
+      } else {
+        ph.style.height = "0";
+        form.style.top = "";
+      }
+      form.classList.toggle("is-fixed", fix);
+      on = fix;
+    }
+    if (on) form.style.top = hb + "px";
+  }
+  function req() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+  window.addEventListener("scroll", req, { passive: true });
+  window.addEventListener("resize", req);
+  if (mq.addEventListener) mq.addEventListener("change", req);
+  update();
+})();
