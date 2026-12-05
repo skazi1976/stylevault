@@ -173,6 +173,7 @@ location.href="/?q="+encodeURIComponent(q).replace(/%20/g,"+")+"&utm_source=find
 <h2>When you click a listing</h2>
 <p>You go to AliExpress through an affiliate link. From then on AliExpress's privacy policy applies, including the cookies it uses to credit the referral.</p>
 <h2>Your choices</h2>
+<p>In the EEA, the UK and Switzerland, Google Analytics and Microsoft Clarity run without cookies unless you allow them; elsewhere they use cookies. You can change your choice here: <button type="button" class="btn" data-sv-consent>Cookie settings</button></p>
 <p>You can clear this site's data in your browser settings at any time, which removes the random id. To ask a question about your data: <a href="mailto:hello@stylevaultdeals.com">hello@stylevaultdeals.com</a>.</p>
 </div>"""
     b.add("/privacy", "privacy.html", "privacy", "Privacy | StyleVault", "What StyleVault records when you search, and what it does not.", privacy)

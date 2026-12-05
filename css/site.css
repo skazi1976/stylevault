@@ -255,3 +255,16 @@ th { font-weight: 700; background: var(--surface); }
 
 /* hair loss guides: row of search buttons (2026-12-05) */
 .btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+/* 2026-12-05 cookie choice bar (Europe only): slim, bottom, never covers the middle of the page */
+.sv-consent { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 50; max-width: 760px; margin: 0 auto;
+  display: flex; gap: 12px 16px; align-items: center; flex-wrap: wrap; padding: 10px 14px; border-radius: 10px;
+  background: var(--black); color: #f3ece2; border: 1px solid var(--gold); box-shadow: var(--shadow);
+  font: 14px/1.45 var(--body); }
+.sv-consent p { margin: 0; flex: 1 1 320px; }
+.sv-consent a { color: var(--gold); }
+.sv-consent-btns { display: flex; gap: 8px; }
+.sv-consent button { font: 600 14px/1 var(--body); padding: 9px 14px; border-radius: 8px; cursor: pointer; min-height: 36px; }
+.sv-consent-no { background: transparent; color: #f3ece2; border: 1px solid #6b604f; }
+.sv-consent-yes { background: var(--gold); color: #14100a; border: 1px solid var(--gold); }
+.sv-consent button:focus-visible, .sv-consent a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }

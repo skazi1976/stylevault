@@ -117,3 +117,48 @@
     input.value = q0;
   } else run(q0, false);
 })();
+
+// 2026-12-05 cookie choice. Analytics cookies are off by default in the EEA, UK and Switzerland (Google Consent Mode,
+// set in the page head); Clarity follows it. Visitors in a European time zone see one slim bar at the bottom of the
+// page, which never covers content and is never shown again after a choice. /privacy has a button to change it.
+(function () {
+  var KEY = "sv_consent";
+  var T = {
+    en: ["We count visits with cookies from Google Analytics and Microsoft Clarity, to see which guides help. Allow analytics cookies?", "Allow", "No thanks", "Privacy"],
+    de: ["Wir zählen Besuche mit Cookies von Google Analytics und Microsoft Clarity, um zu sehen, welche Ratgeber helfen. Analyse-Cookies erlauben?", "Erlauben", "Nein, danke", "Datenschutz"],
+    fr: ["Nous comptons les visites avec des cookies de Google Analytics et Microsoft Clarity, pour savoir quels guides sont utiles. Autoriser les cookies de mesure ?", "Autoriser", "Non merci", "Confidentialité"],
+    es: ["Contamos las visitas con cookies de Google Analytics y Microsoft Clarity para saber qué guías ayudan. ¿Permitir cookies de análisis?", "Permitir", "No, gracias", "Privacidad"],
+    pt: ["Contamos as visitas com cookies do Google Analytics e do Microsoft Clarity, para saber que guias ajudam. Permitir cookies de análise?", "Permitir", "Não, obrigado", "Privacidade"],
+    nl: ["We tellen bezoeken met cookies van Google Analytics en Microsoft Clarity, om te zien welke gidsen helpen. Analytische cookies toestaan?", "Toestaan", "Nee, bedankt", "Privacy"]
+  };
+  function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  function apply(v) {
+    try { localStorage.setItem(KEY, v); } catch (e) {}
+    try { if (window.gtag) gtag("consent", "update", { analytics_storage: v }); } catch (e) {}
+    try { if (window.clarity) clarity("consentv2", { ad_Storage: "denied", analytics_Storage: v }); } catch (e) {}
+  }
+  function europe() {
+    try { var z = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; return /^Europe\//.test(z) || /^Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe)$/.test(z); }
+    catch (e) { return false; }
+  }
+  function bar() {
+    if (document.getElementById("sv-consent")) return;
+    var lang = (document.documentElement.lang || "en").slice(0, 2).toLowerCase();
+    var t = T[lang] || T.en;
+    var d = document.createElement("div");
+    d.id = "sv-consent"; d.className = "sv-consent"; d.setAttribute("role", "region"); d.setAttribute("aria-label", t[3]);
+    var p = document.createElement("p"); p.textContent = t[0] + " ";
+    var a = document.createElement("a"); a.href = "/privacy"; a.textContent = t[3]; p.appendChild(a);
+    var y = document.createElement("button"); y.type = "button"; y.className = "sv-consent-yes"; y.textContent = t[1];
+    var n = document.createElement("button"); n.type = "button"; n.className = "sv-consent-no"; n.textContent = t[2];
+    function done(v) { apply(v); d.remove(); }
+    y.addEventListener("click", function () { done("granted"); });
+    n.addEventListener("click", function () { done("denied"); });
+    var b = document.createElement("div"); b.className = "sv-consent-btns"; b.appendChild(n); b.appendChild(y);
+    d.appendChild(p); d.appendChild(b);
+    document.body.appendChild(d);
+  }
+  var btn = document.querySelector("[data-sv-consent]");
+  if (btn) btn.addEventListener("click", function () { try { localStorage.removeItem(KEY); } catch (e) {} bar(); });
+  if (!get() && europe()) bar();
+})();
