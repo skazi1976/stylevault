@@ -16,7 +16,7 @@ CHECKED = "5 December 2026"
 CHECKED_ISO = "2026-12-05"
 
 NAV = [("/", "Search", "home"), ("/finder", "Wig finder", "finder"), ("/tools/", "Tools", "tools"),
-       ("/guides/", "Guides", "guides"), ("/delivery/", "Delivery & tax", "delivery")]
+       ("/wigs/", "Prices", "wigs"), ("/guides/", "Guides", "guides"), ("/delivery/", "Delivery & tax", "delivery")]
 
 
 def head(path, title, desc, schema, noindex=False):
@@ -50,7 +50,7 @@ def head(path, title, desc, schema, noindex=False):
 <link rel="preconnect" href="https://ae-hair-search.ohadf1976.workers.dev" crossorigin>
 <link rel="preload" as="image" href="/img/logo.webp" type="image/webp">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Source+Sans+3:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/css/site.css?v=4">
+<link rel="stylesheet" href="/css/site.css?v=5">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-8E4SEVWL56"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-8E4SEVWL56');</script>
 {ld}
@@ -70,11 +70,11 @@ def header(active):
 
 FOOT = f"""<footer class="foot"><div class="wrap cols">
 <div><img class="foot-logo" src="/img/logo.png" alt="StyleVault wig finder" width="132" height="50" loading="lazy">A search engine for human hair wigs sold on AliExpress, with tools and plain guides to buying one from abroad. We are not AliExpress and we do not sell wigs.</div>
-<div><b>Find</b><a href="/">Search wigs</a><a href="/finder">Wig finder</a><a href="/tools/">Tools</a></div>
+<div><b>Find</b><a href="/">Search wigs</a><a href="/wigs/">Wig prices by style</a><a href="/finder">Wig finder</a><a href="/tools/">Tools</a></div>
 <div><b>Learn</b><a href="/guides/">Guides</a><a href="/delivery/">Delivery, duty and VAT</a><a href="/about">About</a><a href="/privacy">Privacy</a></div>
 <div><b>How we earn</b>Product links go straight to AliExpress. If you buy, AliExpress may pay us a commission; your price is the same. Contact: <a href="mailto:hello@stylevaultdeals.com" style="display:inline">hello@stylevaultdeals.com</a></div>
 </div></footer>
-<script src="/js/site.js?v=4" defer></script>
+<script src="/js/site.js?v=5" defer></script>
 </body>
 </html>"""
 
@@ -136,7 +136,7 @@ def write_all():
 
 
 if __name__ == "__main__":
-    import pages_main, pages_guides, pages_delivery, pages_tools
-    for m in (pages_main, pages_tools, pages_guides, pages_delivery):
+    import pages_main, pages_guides, pages_delivery, pages_tools, pages_styles
+    for m in (pages_main, pages_tools, pages_guides, pages_delivery, pages_styles):
         m.build(sys.modules[__name__])
     write_all()

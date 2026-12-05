@@ -31,7 +31,14 @@
 
   // ---------- search ----------
   var form = document.getElementById("search-form");
-  if (!form) return;
+  if (!form) {
+    // pages without the search box (style pages): count clicks on the listings the server wrote in
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest("a.card");
+      if (a) track({ type: "click", pid: a.getAttribute("data-pid"), title: a.getAttribute("data-t"), q: "sv:" + PAGE });
+    });
+    return;
+  }
   var input = document.getElementById("q"), grid = document.getElementById("grid"), status = document.getElementById("status"), head = document.getElementById("results-title");
   var DEFAULT_Q = form.getAttribute("data-default") || "glueless human hair wig";
 

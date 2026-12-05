@@ -14,6 +14,9 @@ STYLES = [("glueless", 5, "glueless wig", "Glueless", "Put on in minutes, no glu
           ("straight", 5, "bone straight wig", "Bone straight", "Sleek and silky"),
           ("highlight", 5, "highlight p4/27 wig", "Highlights", "P4/27 honey streaks"),
           ("hdlace", 0, "13x6 hd lace frontal wig", "HD lace frontal", "The most natural hairline")]
+# each tile opens its style page (pages_styles.py), the page with the price of every length
+SLUG = {"glueless": "glueless", "bodywave": "body-wave", "bob": "bob", "kinky": "kinky-curly", "613": "613-blonde",
+        "straight": "bone-straight", "highlight": "highlight", "hdlace": "hd-lace-frontal"}
 # colour codes: the shade numbers sellers use
 SHADES = [("1B", "natural black", "#1d1a18", "1b"), ("2", "dark brown", "#3a2a22", "#2 dark brown"), ("4", "chocolate", "#5a3a2a", "#4 brown"),
           ("27", "honey blonde", "#c58b45", "27 honey blonde"), ("30", "auburn", "#8e4a24", "30 auburn"),
@@ -25,7 +28,7 @@ def build(b):
     import json, os
     imgs = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "style_images.json"), encoding="utf-8"))
     tiles = "".join(
-        f'<a class="style" href="/?q={q.replace(" ", "+").replace("/", "%2F")}" data-q="{q}">'
+        f'<a class="style" href="/wigs/{SLUG[k]}">'
         f'<img src="{imgs[k][i]}_480x480q75.jpg" alt="" width="240" height="300" loading="lazy" decoding="async">'
         f'<b>{t}</b><span>{d}</span></a>' for k, i, q, t, d in STYLES)
     # hero collage: three clean listing photos (key, index) from the same contact sheet
