@@ -59,6 +59,7 @@ def build(b):
 
 <section class="wrap" aria-labelledby="results-title">
 <div class="results-head"><h2 id="results-title">Popular right now: glueless human hair wigs</h2><p id="status" class="status" role="status">Loading listings…</p></div>
+<p class="grid-note small muted">Prices are for the shortest length. Longer hair, a bigger lace and higher density cost more.</p>
 <div id="grid" class="grid"></div>
 <noscript><p>The live search needs JavaScript. You can still read the <a href="/guides/">buying guides</a> and use the <a href="/delivery/">delivery and tax pages</a>.</p></noscript>
 </section>
