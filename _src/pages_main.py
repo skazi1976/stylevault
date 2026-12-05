@@ -4,6 +4,16 @@
 TEXTURES = [("bone straight wig", "Bone straight"), ("body wave wig", "Body wave"), ("deep wave wig", "Deep wave"),
             ("water wave wig", "Water wave"), ("kinky curly wig", "Kinky curly"), ("kinky straight wig", "Kinky straight"),
             ("short bob wig", "Bob"), ("glueless wig", "Glueless"), ("headband wig", "Headband"), ("13x6 hd lace frontal wig", "13x6 HD lace")]
+# "Shop by style" tiles: (key in style_images.json, picked image index, search, label, one-liner)
+# images are real AliExpress listing photos, chosen by eye from a contact sheet for having no text on them
+STYLES = [("glueless", 5, "glueless wig", "Glueless", "Put on in minutes, no glue"),
+          ("bodywave", 3, "body wave wig", "Body wave", "Soft S-shaped waves"),
+          ("bob", 2, "short bob wig", "Bob wigs", "Short, light, easy care"),
+          ("kinky", 4, "kinky curly wig", "Kinky curly", "Tight, full natural curls"),
+          ("613", 1, "613 blonde wig", "613 blonde", "Platinum, ready to tone"),
+          ("straight", 5, "bone straight wig", "Bone straight", "Sleek and silky"),
+          ("highlight", 5, "highlight p4/27 wig", "Highlights", "P4/27 honey streaks"),
+          ("hdlace", 0, "13x6 hd lace frontal wig", "HD lace frontal", "The most natural hairline")]
 # colour codes: the shade numbers sellers use
 SHADES = [("1B", "natural black", "#1d1a18", "1b"), ("2", "dark brown", "#3a2a22", "#2 dark brown"), ("4", "chocolate", "#5a3a2a", "#4 brown"),
           ("27", "honey blonde", "#c58b45", "27 honey blonde"), ("30", "auburn", "#8e4a24", "30 auburn"),
@@ -12,11 +22,20 @@ SHADES = [("1B", "natural black", "#1d1a18", "1b"), ("2", "dark brown", "#3a2a22
 
 
 def build(b):
+    import json, os
+    imgs = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "style_images.json"), encoding="utf-8"))
+    tiles = "".join(
+        f'<a class="style" href="/?q={q.replace(" ", "+").replace("/", "%2F")}" data-q="{q}">'
+        f'<img src="{imgs[k][i]}_480x480q75.jpg" alt="" width="240" height="300" loading="lazy" decoding="async">'
+        f'<b>{t}</b><span>{d}</span></a>' for k, i, q, t, d in STYLES)
+    # hero collage: three clean listing photos (key, index) from the same contact sheet
+    collage = "".join(f'<img src="{imgs[k][i]}_480x480q75.jpg" alt="" width="480" height="600" decoding="async"{" fetchpriority=\"high\"" if n == 0 else ""}>'
+                      for n, (k, i) in enumerate([("bodywave", 5), ("kinky", 3), ("glueless", 3)]))
     chips = "".join(f'<button type="button" class="chip" data-q="{q}">{t}</button>' for q, t in TEXTURES)
     sw = "".join(f'<button type="button" class="sw" data-q="{q}" data-add title="#{c}: {n}"><i style="background:{col}"></i>{c} <small>{n}</small></button>'
                  for c, n, col, q in SHADES)
     home = f"""
-<section class="hero"><div class="wrap">
+<section class="hero"><div class="wrap hero-grid"><div>
 <p class="eyebrow">Human hair wigs · live AliExpress prices</p>
 <h1>Find a human hair wig and see what it really costs</h1>
 <p class="lede">Search thousands of AliExpress wig listings in one place, with prices in your currency for delivery to your country. Then check the delivered price, cap size and length before you buy.</p>
@@ -29,7 +48,14 @@ def build(b):
 <div class="chips">{chips}</div>
 <div class="label-row">Colour code</div>
 <div class="swatches">{sw}</div>
+</div>
+<div class="collage" aria-hidden="true">{collage}</div>
 </div></section>
+
+<section class="wrap shop" aria-labelledby="shop-title">
+<h2 id="shop-title">Shop by style</h2>
+<div class="styles">{tiles}</div>
+</section>
 
 <section class="wrap" aria-labelledby="results-title">
 <div class="results-head"><h2 id="results-title">Popular right now: glueless human hair wigs</h2><p id="status" class="status" role="status">Loading listings…</p></div>
@@ -67,7 +93,7 @@ def build(b):
                "description": "Search engine for human hair wigs sold on AliExpress, with delivered-price, cap size and length tools.",
                "potentialAction": {"@type": "SearchAction", "target": b.SITE + "/?q={search_term_string}", "query-input": "required name=search_term_string"}}
     org_ld = {"@context": "https://schema.org", "@type": "Organization", "name": "StyleVault", "url": b.SITE + "/",
-              "email": "hello@stylevaultdeals.com", "logo": b.SITE + "/favicon.svg"}
+              "email": "hello@stylevaultdeals.com", "logo": b.SITE + "/img/mark-512.png"}
     b.add("/", "index.html", "home", "StyleVault: human hair wig search with real delivered prices",
           "Search AliExpress human hair wigs in one place, with prices for your country, plus cap size, length and delivered-price tools.",
           home, [site_ld, org_ld])

@@ -92,10 +92,12 @@
 
   form.addEventListener("submit", function (e) { e.preventDefault(); run(input.value, true); grid.scrollIntoView({ behavior: "smooth", block: "start" }); });
   document.querySelectorAll("[data-q]").forEach(function (b) {
-    b.addEventListener("click", function () {
+    b.addEventListener("click", function (e) {
       var add = b.getAttribute("data-q");
       var q = b.hasAttribute("data-add") && input.value ? input.value.replace(/\b(613|1b|27|30|99j|p4\/27|burgundy|blonde|highlight|ombre)\b/gi, "").trim() + " " + add : add;
       run(q, true);
+      // style tiles are links (they work without JS); with JS, search in place and show the results
+      if (b.tagName === "A") { e.preventDefault(); grid.scrollIntoView({ behavior: "smooth", block: "start" }); }
     });
   });
   grid.addEventListener("click", function (e) {
