@@ -1,0 +1,106 @@
+/* StyleVault wig finder: menu, visit/click events, live search. No cookies; ids live in this browser only. */
+(function () {
+  "use strict";
+  var API = "https://ae-hair-search.ohadf1976.workers.dev";
+  var PAGE = document.body.getAttribute("data-page") || "page";
+
+  // menu
+  var mb = document.querySelector(".menu-btn"), nav = document.querySelector(".nav");
+  if (mb && nav) mb.addEventListener("click", function () {
+    var open = nav.classList.toggle("open"); mb.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+
+  // ids: visitor (kept) and session (this tab). Sessions start with "sv" so the shared dashboard can tell this site apart.
+  function rid(n) { var s = ""; while (s.length < n) s += Math.random().toString(36).slice(2); return s.slice(0, n); }
+  var u = "", s = "";
+  try { u = localStorage.getItem("sv_u") || ""; if (!u) { u = rid(12); localStorage.setItem("sv_u", u); } } catch (e) { u = rid(12); }
+  try { s = sessionStorage.getItem("sv_s") || ""; if (!s) { s = "sv" + rid(10); sessionStorage.setItem("sv_s", s); } } catch (e) { s = "sv" + rid(10); }
+  function track(ev) {
+    ev.u = u; ev.s = s;
+    try {
+      var body = JSON.stringify(ev);
+      if (navigator.sendBeacon) navigator.sendBeacon(API + "/track", new Blob([body], { type: "text/plain" }));
+      else fetch(API + "/track", { method: "POST", body: body, keepalive: true });
+    } catch (e) {}
+  }
+  var qs = new URLSearchParams(location.search);
+  var ref = "";
+  try { ref = qs.get("utm_source") || (document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, "") : ""); } catch (e) {}
+  if (ref === location.hostname.replace(/^www\./, "")) ref = "";
+  if (!/HeadlessChrome/.test(navigator.userAgent)) track({ type: "visit", title: "sv:" + PAGE, ref: ref, cmp: qs.get("utm_campaign") || "" });
+
+  // ---------- search ----------
+  var form = document.getElementById("search-form");
+  if (!form) return;
+  var input = document.getElementById("q"), grid = document.getElementById("grid"), status = document.getElementById("status"), head = document.getElementById("results-title");
+  var DEFAULT_Q = form.getAttribute("data-default") || "glueless human hair wig";
+
+  function esc(t) { return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function money(v, cur) {
+    var n = Number(v); if (!(n > 0)) return "";
+    try { return new Intl.NumberFormat(undefined, { style: "currency", currency: cur || "USD" }).format(n); } catch (e) { return (cur || "USD") + " " + n.toFixed(2); }
+  }
+  function count(v) { var n = parseInt(String(v || "").replace(/\D/g, ""), 10); return n > 0 ? n.toLocaleString() : ""; }
+
+  function skeleton() { var h = ""; for (var i = 0; i < 8; i++) h += '<div class="skel" aria-hidden="true"></div>'; grid.innerHTML = h; }
+
+  function card(p, cur, q) {
+    var meta = [];
+    if (p.rating) meta.push("★ " + esc(p.rating));
+    if (count(p.sold)) meta.push(count(p.sold) + " orders");
+    var off = /^\d{1,2}%$/.test(String(p.discount || "")) && parseInt(p.discount, 10) >= 5 ? '<span class="off">-' + esc(p.discount) + "</span>" : "";
+    return '<a class="card" href="' + esc(p.affiliate_url) + '" target="_blank" rel="noopener nofollow sponsored" data-pid="' + esc(p.id) + '" data-t="' + esc(String(p.title).slice(0, 70)) + '">'
+      + '<div class="img"><img src="' + esc(p.image) + '" alt="' + esc(String(p.title).slice(0, 140)) + '" loading="lazy" width="350" height="350">' + off + "</div>"
+      + '<div class="body"><h3>' + esc(p.title) + "</h3>"
+      + (meta.length ? '<div class="meta">' + meta.join(" · ") + "</div>" : "")
+      + '<div class="price"><small>from</small>' + money(p.price, cur) + "</div>"
+      + '<div class="note">Shortest length. Longer hair, a bigger lace and higher density cost more.</div>'
+      + '<div class="go">See the price for your length →</div></div></a>';
+  }
+
+  var seq = 0;
+  function run(q, push) {
+    q = String(q || "").replace(/\s+/g, " ").trim().slice(0, 80);
+    if (!q) q = DEFAULT_Q;
+    var my = ++seq;
+    input.value = q === DEFAULT_Q && !qs.get("q") ? "" : q;
+    head.textContent = q === DEFAULT_Q ? "Popular right now: glueless human hair wigs" : "Wigs for “" + q + "”";
+    status.textContent = "Reading AliExpress listings…";
+    skeleton();
+    if (push) {
+      var url = q === DEFAULT_Q ? location.pathname : location.pathname + "?q=" + encodeURIComponent(q).replace(/%20/g, "+");
+      try { history.replaceState(null, "", url); } catch (e) {}
+      track({ type: "search", q: q, title: "sv:" + PAGE });
+    }
+    var term = /\bwig|\bunit\b|\bbob\b|\bfrontal|\bclosure/i.test(q) ? q : q + " wig";
+    fetch(API + "/search?q=" + encodeURIComponent(term))
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (my !== seq) return;
+        var ps = ((d && d.products) || []).filter(function (p) { return p && p.title && p.image && p.affiliate_url && Number(p.price) > 0; });
+        if (!ps.length) { grid.innerHTML = ""; status.textContent = "No wigs found for that search. Try fewer words, for example “body wave wig”."; return; }
+        var where = d.country ? " for delivery to " + d.country : "";
+        status.textContent = ps.length + " listings, prices in " + (d.currency || "USD") + where + ". Read live from AliExpress.";
+        grid.innerHTML = ps.map(function (p) { return card(p, d.currency, q); }).join("");
+      })
+      .catch(function () {
+        if (my !== seq) return;
+        grid.innerHTML = "";
+        status.textContent = "The search did not answer. Please try again in a moment.";
+      });
+  }
+
+  form.addEventListener("submit", function (e) { e.preventDefault(); run(input.value, true); grid.scrollIntoView({ behavior: "smooth", block: "start" }); });
+  document.querySelectorAll("[data-q]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var add = b.getAttribute("data-q");
+      var q = b.hasAttribute("data-add") && input.value ? input.value.replace(/\b(613|1b|27|30|99j|p4\/27|burgundy|blonde|highlight|ombre)\b/gi, "").trim() + " " + add : add;
+      run(q, true);
+    });
+  });
+  grid.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a.card");
+    if (a) track({ type: "click", pid: a.getAttribute("data-pid"), title: a.getAttribute("data-t"), q: input.value || DEFAULT_Q });
+  });
+  run(qs.get("q") || "", false);
+})();

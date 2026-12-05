@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wig finder: choose texture, length, lace and colour</title>
+<meta name="description" content="Four questions build the right AliExpress wig search for you: texture, length, how it goes on, and colour code.">
+<link rel="canonical" href="https://stylevaultdeals.com/finder">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="StyleVault">
+<meta property="og:title" content="Wig finder: choose texture, length, lace and colour">
+<meta property="og:description" content="Four questions build the right AliExpress wig search for you: texture, length, how it goes on, and colour code.">
+<meta property="og:url" content="https://stylevaultdeals.com/finder">
+<meta name="theme-color" content="#1b1613">
+<meta name="p:domain_verify" content="47c2720237594b2b4a8e6c53308ab8e3">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://ae-hair-search.ohadf1976.workers.dev" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Source+Sans+3:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/css/site.css?v=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-8E4SEVWL56"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-8E4SEVWL56');</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://stylevaultdeals.com/"}, {"@type": "ListItem", "position": 2, "name": "Wig finder"}]}</script>
+</head>
+<body data-page="finder">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="/"><b>StyleVault</b><span>Wig finder</span></a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Main"><a href="/">Search</a><a href="/finder" aria-current="page">Wig finder</a><a href="/tools/">Tools</a><a href="/guides/">Guides</a><a href="/delivery/">Delivery & tax</a></nav>
+</div></header>
+<main id="main">
+<div class="wrap page">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › Wig finder</nav>
+<h1>Wig finder</h1>
+<p class="lede prose">Answer four questions and we build the search for you. Nothing is stored; the answers only make the search words.</p>
+<form id="finder" class="tool" style="max-width:860px">
+<fieldset class="q"><legend>1. Texture</legend><div class="opts"><label><input type="radio" name="tex" value="bone straight" checked><span>Straight<small>sleek, bone straight</small></span></label><label><input type="radio" name="tex" value="body wave"><span>Body wave<small>loose S waves</small></span></label><label><input type="radio" name="tex" value="deep wave"><span>Deep wave<small>defined curls</small></span></label><label><input type="radio" name="tex" value="water wave"><span>Water wave<small>wet look, tighter</small></span></label><label><input type="radio" name="tex" value="kinky curly"><span>Kinky curly<small>4A to 4C look</small></span></label><label><input type="radio" name="tex" value="kinky straight"><span>Kinky straight<small>blow-out, yaki</small></span></label></div></fieldset>
+<fieldset class="q"><legend>2. Length</legend><div class="opts"><label><input type="radio" name="len" value="bob" checked><span>Short<small>8 to 12 in, bob</small></span></label><label><input type="radio" name="len" value="18 inch"><span>Medium<small>14 to 20 in</small></span></label><label><input type="radio" name="len" value="26 inch"><span>Long<small>22 to 28 in</small></span></label><label><input type="radio" name="len" value="34 inch"><span>Extra long<small>30 in and up</small></span></label></div></fieldset>
+<fieldset class="q"><legend>3. How it goes on</legend><div class="opts"><label><input type="radio" name="cap" value="glueless" checked><span>No glue<small>wear and go, pre-cut lace</small></span></label><label><input type="radio" name="cap" value="13x4 lace front"><span>Lace front<small>13x4, part to the side</small></span></label><label><input type="radio" name="cap" value="13x6 hd lace frontal"><span>Deep part<small>13x6 HD lace</small></span></label><label><input type="radio" name="cap" value="headband"><span>Headband<small>no lace at all</small></span></label></div></fieldset>
+<fieldset class="q"><legend>4. Colour</legend><div class="opts"><label><input type="radio" name="col" value="" checked><span>Natural black<small>1B</small></span></label><label><input type="radio" name="col" value="613 blonde"><span>Platinum<small>613</small></span></label><label><input type="radio" name="col" value="27 honey blonde"><span>Honey blonde<small>27</small></span></label><label><input type="radio" name="col" value="highlight"><span>Highlights<small>P4/27 and similar</small></span></label><label><input type="radio" name="col" value="99j burgundy"><span>Burgundy<small>99J</small></span></label></div></fieldset>
+<button class="btn" type="submit">Show my wigs</button>
+<p class="small muted" style="margin-top:12px">Tip: on the results page the price shown is the shortest length. Open the listing and choose your length to see your price.</p>
+</form>
+</div>
+<script>
+document.getElementById("finder").addEventListener("submit",function(e){e.preventDefault();var f=new FormData(e.target);
+var len=f.get("len"),cap=f.get("cap"),tex=f.get("tex");
+var q=[f.get("col"),len==="bob"?"":len,tex,cap,len==="bob"?"bob wig":"wig"].filter(Boolean).join(" ").replace(/\s+/g," ").trim();
+location.href="/?q="+encodeURIComponent(q).replace(/%20/g,"+")+"&utm_source=finder";});
+</script></main>
+<footer class="foot"><div class="wrap cols">
+<div><b>StyleVault</b>A search engine for human hair wigs sold on AliExpress, with tools and plain guides to buying one from abroad. We are not AliExpress and we do not sell wigs.</div>
+<div><b>Find</b><a href="/">Search wigs</a><a href="/finder">Wig finder</a><a href="/tools/">Tools</a></div>
+<div><b>Learn</b><a href="/guides/">Guides</a><a href="/delivery/">Delivery, duty and VAT</a><a href="/about">About</a><a href="/privacy">Privacy</a></div>
+<div><b>How we earn</b>Product links go straight to AliExpress. If you buy, AliExpress may pay us a commission; your price is the same. Contact: <a href="mailto:hello@stylevaultdeals.com" style="display:inline">hello@stylevaultdeals.com</a></div>
+</div></footer>
+<script src="/js/site.js?v=1" defer></script>
+</body>
+</html>
