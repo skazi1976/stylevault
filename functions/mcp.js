@@ -311,6 +311,7 @@ const INFO_HTML = `<!doctype html><html lang="en"><head><meta charset="utf-8"><m
 <p>Add it to a client that supports remote MCP servers, for example:</p>
 <pre>{ "mcpServers": { "stylevault": { "type": "http", "url": "${SITE}/mcp" } } }</pre>
 <p>Listing links are affiliate links (StyleVault may earn a commission at no extra cost to the buyer). Hair loss guides are general information, not medical advice. Website: <a href="${SITE}/">stylevaultdeals.com</a></p>
+<p><b>Listed in:</b> <a href="https://registry.modelcontextprotocol.io/v0/servers?search=com.stylevaultdeals/wigs">Official MCP Registry</a> (<code>com.stylevaultdeals/wigs</code>) · <a href="https://glama.ai/mcp/connectors/com.stylevaultdeals/wigs">Glama</a> · <a href="https://github.com/skazi1976/stylevault-plugin">GitHub (plugin and install guide)</a></p>
 </body></html>`;
 
 export async function onRequest(context) {
