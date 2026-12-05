@@ -255,3 +255,216 @@ ARTICLES = [
               ("Men's hair systems", "toupee hair system")],
     ),
 ]
+
+
+# ---- Coverage by country (research: coverage_us_uk.md, read 5 December 2026) ----
+S.update({
+    "cms_bp": ("CMS: Medicare Benefit Policy Manual, chapter 15, section 120 (prosthetic devices)", "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf"),
+    "mgov_pros": ("Medicare.gov: Prosthetic devices", "https://www.medicare.gov/coverage/prosthetic-devices"),
+    "cms_mc4": ("CMS: Medicare Managed Care Manual, chapter 4, section 30.3 (supplemental benefits)", "https://www.cms.gov/regulations-and-guidance/guidance/manuals/downloads/mc86c04.pdf"),
+    "naaf_reimb": ("NAAF: How to get your wig costs reimbursed by health insurance", "https://www.naaf.org/wig-resources/how-to-get-your-wig-costs-reimbursed-by-health-insurance/"),
+    "bcbsvt": ("Blue Cross Blue Shield of Vermont: Cranial/scalp/wig prosthesis policy (effective 1 May 2024)", "https://www.bluecrossvt.org/sites/default/files/2024-05/Cranial%20Scalp%20Wig%20Prothesis%20-%202024%20-%20PUBLICATION.pdf"),
+    "mn": ("Minnesota Statutes 62A.28 (scalp hair prostheses)", "https://www.revisor.mn.gov/statutes/cite/62A.28"),
+    "md": ("Maryland Insurance Article 15-836", "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gin&section=15-836&enactments=false"),
+    "de": ("Delaware Code title 18, section 3356", "https://delcode.delaware.gov/title18/c033/sc01/index.html"),
+    "mo": ("Missouri Revised Statutes 376.1222", "https://revisor.mo.gov/main/OneSection.aspx?section=376.1222"),
+    "mn_report": ("Minnesota Department of Commerce: evaluation of a wig coverage mandate (12 Feb 2024)", "https://mn.gov/commerce-stat/insurance/industry/policy-data-reports/62J/MN-AIR-Evaluation%20Report-Wigs-508.pdf"),
+    "jaad": ("Kim et al., Legislative efforts to expand insurance coverage of wigs, J Am Acad Dermatol 2025", "https://escholarship.org/uc/item/7c07001r"),
+    "irs502": ("IRS Publication 502 (2025): Medical and dental expenses", "https://www.irs.gov/publications/p502"),
+    "irs969": ("IRS Publication 969 (2025): HSAs and other tax-favored health plans", "https://www.irs.gov/publications/p969"),
+    "acs_everyou": ("American Cancer Society: EverYou (closed to new purchases 1 Apr 2026)", "https://www.cancer.org/support-programs-and-services/everyou.html"),
+    "ebeauty": ("EBeauty Community", "https://www.ebeauty.com/"),
+    "wfk": ("Wigs For Kids: eligibility", "https://www.wigsforkids.org/welcome-recipient-program/eligibility/"),
+    "cwhl": ("Children With Hair Loss", "https://childrenwithhairloss.org/"),
+    "hc11": ("NHSBSA: HC11 Help with health costs (applies from April 2026)", "https://www.nhsbsa.nhs.uk/sites/default/files/2026-04/HC11%20(V28)%2004.2026.pdf"),
+    "nhsbsa_wigs": ("NHSBSA: Wigs and fabric supports", "https://www.nhsbsa.nhs.uk/help-travel-eye-care-wigs-and-fabric-support-costs/wigs-and-fabric-supports"),
+    "uclh": ("UCLH: Wigs and other headwear (updated 24 Mar 2026)", "https://www.uclh.nhs.uk/patients-and-visitors/patient-information-pages/wigs-and-other-headwear"),
+    "cuh": ("Cambridge University Hospitals: Wig service and hair loss support (approved 14 May 2026)", "https://www.cuh.nhs.uk/patient-information/wig-service-and-hair-loss-support/"),
+    "worcs": ("Worcestershire Acute Hospitals: Wig referrals", "https://www.worcsacute.nhs.uk/leaflets/wig-referrals/"),
+    "auk_nhs": ("Alopecia UK: Can I get a wig on prescription through the NHS? (updated 23 Jan 2026)", "https://www.alopecia.org.uk/faqs/can-i-get-a-wig-on-prescription-through-the-nhs"),
+    "wales": ("NHSBSA: charges in Wales", "https://faq.nhsbsa.nhs.uk/knowledgebase/article/KA-03999/en-us"),
+    "ni": ("nidirect: Help with health costs", "https://www.nidirect.gov.uk/articles/help-health-costs"),
+    "wihb": ("NHS Western Isles: Wigs and hairpieces", "https://www.wihb.scot.nhs.uk/wp-content/uploads/2025/05/Wigs-and-Hairpieces.pdf"),
+    "vat7017": ("HMRC: VAT Notice 701/7, reliefs for disabled and older people", "https://www.gov.uk/guidance/reliefs-from-vat-for-disabled-and-older-people-notice-7017"),
+    "vrdp": ("HMRC manual VRDP15000", "https://www.gov.uk/hmrc-internal-manuals/vat-relief-for-disabled-people/vrdp15000"),
+    "glenn": ("Mark Glenn Ltd v HMRC [2026] UKUT 34 (TCC)", "https://caselaw.nationalarchives.gov.uk/ukut/tcc/2026/34"),
+    "mac_grants": ("Macmillan: Macmillan Grants", "https://www.macmillan.org.uk/cancer-information-and-support/get-help/financial-help/macmillan-grants"),
+    "mac_benefits": ("Macmillan: Benefits and financial support (reviewed 1 Jun 2025)", "https://www.macmillan.org.uk/cancer-information-and-support/impacts-of-cancer/benefits-and-financial-support"),
+    "lpt": ("The Little Princess Trust: Request a wig", "https://www.littleprincesses.org.uk/request-a-wig/"),
+})
+
+US_BODY = """
+<div class="callout"><b>Short answer.</b> Original Medicare does not pay for wigs. Private insurance may, if your plan covers a "cranial prosthesis" and you have a prescription and the right invoice. Nine states require some insurance cover, mostly capped at $150 to $500 a year ($1,000 in Minnesota). Ask your insurer before you buy, because the seller and the paperwork can decide whether you are paid back.</div>
+
+<h2>Medicare</h2>
+<p><b>Original Medicare (Part B)</b> covers prosthetic devices that replace all or part of an internal body organ. Wigs are not among them: Medicare.gov's list of prosthetic devices does not mention wigs or hair, and the Medicare manuals have no wig category.</p>
+<p><b>Medicare Advantage (Part C)</b> plans may offer wigs as an extra ("supplemental") benefit, but the CMS manual allows this only for hair loss caused by chemotherapy, not for alopecia or any other reason. It is the plan's choice, so check your plan's Evidence of Coverage or call the plan.</p>
+
+<h2>Private health insurance</h2>
+<p>Insurers usually call a wig a <b>cranial prosthesis</b> (or scalp prosthesis) and bill it under the code <b>HCPCS A9282</b> ("wig, any type, each"). Whether yours pays, how much, and how often depends on your plan. One insurer's published policy, Blue Cross Blue Shield of Vermont's, gives an idea of the criteria: it treats a wig as medically necessary for generalized hair loss from chemotherapy, radiation therapy, alopecia areata or totalis, scalp injury, third-degree burns or congenital baldness, not for age-related or pattern baldness, and limits replacement to once every 3 years. Other insurers set their own rules.</p>
+<p>What the National Alopecia Areata Foundation and the American Cancer Society suggest you collect:</p>
+<ol>
+<li>A letter or prescription from your doctor stating the diagnosis and recommending a "cranial prosthesis", with the diagnosis code, the doctor's NPI and signature.</li>
+<li>Before you buy, ask the insurer whether wigs are covered, up to what amount, and whether you must use an in-network or preferred vendor.</li>
+<li>An itemised medical invoice from the seller naming the item "Cranial Prosthesis", with the price, the seller's Tax ID, the code A9282, and the seller's NPI if it has one.</li>
+<li>Submit the claim. If it is denied, NAAF's advice is to appeal.</li>
+</ol>
+
+<h2>State laws that require cover</h2>
+<p>A 2025 review in the Journal of the American Academy of Dermatology counted nine states with a wig mandate. These laws generally apply only to <b>fully insured</b> plans; many large employers' self-funded plans do not have to follow them.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>State</th><th>Who is covered</th><th>Amount</th></tr></thead>
+<tbody>
+<tr><td>Minnesota</td><td>Hair loss from a health condition such as alopecia areata or cancer treatment; prescribed by a doctor</td><td>Up to $1,000 per benefit year (since a 2024 amendment)</td></tr>
+<tr><td>Delaware</td><td>Alopecia areata</td><td>Up to $500 a year</td></tr>
+<tr><td>Maryland</td><td>Hair loss from chemotherapy or radiation for cancer; prescribed by the oncologist</td><td>One hair prosthesis, up to $350</td></tr>
+<tr><td>Missouri</td><td>Alopecia areata or totalis, age 18 or under; only MO HealthNet (Medicaid), CHIP and the state employees' plan</td><td>$200 a year, $3,200 lifetime</td></tr>
+<tr><td>Connecticut*</td><td>Hair loss from chemotherapy; prescribed by an oncologist</td><td>At least $350 a year</td></tr>
+<tr><td>Massachusetts*</td><td>Hair loss from cancer or leukemia treatment; written statement from the treating physician</td><td>Up to $350 a year</td></tr>
+<tr><td>New Hampshire*</td><td>Alopecia areata or totalis, hair loss from cancer or leukemia treatment, permanent hair loss from injury</td><td>$350 a year</td></tr>
+<tr><td>Rhode Island*</td><td>Hair loss from cancer treatment</td><td>$350 a year</td></tr>
+<tr><td>Oklahoma*</td><td>Cancer and other conditions treated with chemotherapy or radiation</td><td>$150 a year</td></tr>
+</tbody></table></div>
+<p class="small muted">* We could not open these five statutes on the state websites; the figures come from the Minnesota Department of Commerce's 2024 report and the 2025 JAAD review. Ask your insurer to confirm. Bills in other states (for example New York) were pending and are not law as far as we could confirm.</p>
+
+<h2>Taxes, HSA and FSA</h2>
+<ul>
+<li><b>Federal tax deduction.</b> IRS Publication 502 lets you include a wig in medical expenses only if it was bought on a physician's advice for the mental health of a patient who has lost <b>all</b> of their hair from disease. Medical expenses are deductible only if you itemize, and only the part above 7.5% of your adjusted gross income.</li>
+<li><b>HSA.</b> HSA money can pay for "medical care" in the same tax-code sense, but no IRS text names wigs. Keep the doctor's advice in writing.</li>
+<li><b>Health FSA.</b> What counts depends on your employer's plan. Ask the plan administrator.</li>
+<li>You cannot claim the same expense twice: anything paid from an HSA or reimbursed by an FSA cannot also be deducted.</li>
+</ul>
+
+<h2>Buying online or from a marketplace</h2>
+<p>We found no official rule that mentions marketplaces or overseas sellers. But the paperwork insurers ask for, an invoice naming a cranial prosthesis with the code A9282 and the seller's Tax ID, is something most marketplace sellers cannot provide, and some insurers require an in-network or preferred vendor. So if you hope to be reimbursed, check with your insurer before you buy and use a seller who can issue that invoice. The IRS deduction has no seller rule. An online wig can still make sense as a spare, or as a wig you pay for yourself.</p>
+
+<h2>Free and low-cost wigs</h2>
+<ul>
+<li><b>EBeauty Community</b> gives free wigs to women in treatment, through partner hospitals in many states.</li>
+<li><b>Wigs For Kids</b> gives free hair replacement to children up to 18 with medical hair loss, including chemotherapy, radiation and alopecia.</li>
+<li><b>Children With Hair Loss</b> gives free hair replacement to children and young adults under 21 with medical hair loss.</li>
+<li>The American Cancer Society's EverYou wig catalogue (formerly TLC) stopped taking orders on 1 April 2026. ACS's resource search can point to local help.</li>
+</ul>
+
+<h2>What we could not confirm</h2>
+<ul>
+<li>Whether TRICARE or the VA pay for wigs in your case: their pages were not reachable. Ask them directly.</li>
+<li>The current text of the Connecticut, Massachusetts, New Hampshire, Rhode Island and Oklahoma laws (see the table note).</li>
+<li>Whether any of the pending state bills or the federal wig bill has passed since.</li>
+</ul>
+"""
+
+US_FAQ = [
+    ("Does Medicare pay for a wig after chemotherapy?",
+     "Original Medicare does not have a wig benefit. A Medicare Advantage plan may offer wigs as a supplemental benefit, but only for hair loss from chemotherapy, and only if your plan chooses to."),
+    ("What is a cranial prosthesis?",
+     "It is the term insurers use for a wig worn because of medical hair loss. It is usually billed under the code HCPCS A9282. Your doctor's prescription and the seller's invoice should use this term."),
+    ("Which states require insurance to cover wigs?",
+     "Nine states: Minnesota (up to $1,000 a year), Delaware ($500), Maryland ($350), Missouri (children, public plans only), Connecticut, Massachusetts, New Hampshire, Rhode Island ($350) and Oklahoma ($150). These laws generally do not bind self-funded employer plans."),
+    ("Is a wig tax deductible?",
+     "Only in a narrow case: IRS Publication 502 allows a wig bought on a physician's advice for someone who has lost all of their hair from disease, and only as part of itemized medical expenses above 7.5% of adjusted gross income."),
+    ("Can I use my HSA or FSA for a wig?",
+     "Possibly. HSA funds can pay for medical care as defined in the tax code, but no IRS text names wigs, and an FSA covers what your employer's plan specifies. Ask your plan and keep your doctor's advice in writing."),
+    ("Will my insurer reimburse a wig I bought on AliExpress?",
+     "Ask before buying. Insurers typically want an invoice naming a cranial prosthesis with code A9282 and the seller's Tax ID, and some require a preferred vendor. Most marketplace sellers cannot provide that invoice."),
+]
+
+UK_BODY = """
+<div class="callout"><b>Short answer.</b> In Scotland, Wales and Northern Ireland NHS wigs are free. In England they cost £80.15 for a synthetic wig in 2026-27 unless you are exempt, and a cancer prescription exemption certificate does <b>not</b> make the wig free. NHS wigs come through a hospital or an approved supplier; we found no NHS rule that pays you back for a wig you buy yourself. Wigs for hair loss from illness can be VAT-free, but only if the seller applies it at the time of sale.</div>
+
+<h2>NHS charges in England (from April 2026)</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>NHS wig</th><th>Charge</th></tr></thead>
+<tbody>
+<tr><td>Stock synthetic (modacrylic) wig</td><td>£80.15</td></tr>
+<tr><td>Partial human hair wig</td><td>£212.35</td></tr>
+<tr><td>Full made-to-order human hair wig</td><td>£310.55</td></tr>
+</tbody></table></div>
+<p><b>Free in England</b> if you are under 16; 16 to 18 and in full-time education; a hospital inpatient; named on an HC2 certificate (NHS Low Income Scheme); getting Pension Credit Guarantee Credit, or Universal Credit with earnings within the limits in the HC11 leaflet; or a War Pension or Armed Forces Compensation Scheme exemption holder for the accepted disability. With an HC3 certificate you pay the amount on the certificate or the charge, whichever is lower.</p>
+<p><b>Cancer and the exemption certificate.</b> The medical exemption certificate gives free prescriptions, but it is not on the list of wig exemptions. University College London Hospitals says so directly: the free prescriptions scheme for cancer does not include wigs. If you paid a charge you were entitled not to pay, you can claim it back on form HC5(W) within three months.</p>
+<p><b>Alopecia in England.</b> Alopecia UK says local NHS bodies decide whether wigs are funded; where they are, it is commonly two synthetic wigs a year, some areas fund none, and human hair wigs are not routinely offered.</p>
+
+<h2>Scotland, Wales and Northern Ireland</h2>
+<ul>
+<li><b>Wales:</b> no charge for NHS wigs.</li>
+<li><b>Scotland:</b> NHS wigs from a hospital are free. How many you get depends on the health board; NHS Western Isles, for example, gives four synthetic wigs or one human hair wig a year.</li>
+<li><b>Northern Ireland:</b> prescriptions are free for everyone, and nidirect says this includes wigs.</li>
+</ul>
+<p>Macmillan notes that synthetic wigs are free on prescription in these three nations, and that human hair wigs are generally prescribed only in particular cases, such as an allergy to synthetic fibre.</p>
+
+<h2>How to get an NHS wig</h2>
+<ol>
+<li>Ask your cancer team, dermatologist or GP for a wig referral. NHS wigs are supplied through a hospital.</li>
+<li>The hospital sends you to its wig service or an approved supplier, or gives you a voucher. For example, Cambridge University Hospitals refers patients to its approved supplier (one synthetic wig a year during treatment), and Worcestershire's acute trust gives £100 towards a wig or head covering.</li>
+<li>Show proof of exemption to the fitter if you are entitled to a free wig.</li>
+<li>If you choose a dearer wig, you usually pay the difference.</li>
+</ol>
+<p>Wait for approval before you pay anything: Worcestershire says costs paid before the voucher is approved cannot be recovered, and UCLH says its referral cannot be used elsewhere.</p>
+
+<h2>VAT relief on wigs</h2>
+<p>Wigs supplied to a person who is chronically sick or disabled can be zero-rated for VAT (VAT Notice 701/7; HMRC's own manual gives wigs worn during illness to mask hair loss as an example). In January 2026 the Upper Tribunal held, in Mark Glenn Ltd v HMRC, that severe hair loss in women is an impairment for these rules. In practice:</p>
+<ul>
+<li>The seller applies the relief at the time of sale, after you sign a declaration that you are eligible.</li>
+<li>Not every seller offers it, and Macmillan says the VAT cannot be claimed back later.</li>
+</ul>
+
+<h2>Buying online or from abroad</h2>
+<p>We found no NHS rule that reimburses a wig bought independently, online or anywhere else, so an NHS wig and a wig you buy yourself are two separate routes. For VAT, relief depends on the seller offering the eligibility declaration at sale; if a seller, including a marketplace seller, does not offer it, you pay VAT. On goods up to £135 ordered from abroad, VAT is usually added at checkout (see our <a href="/delivery/united-kingdom">UK delivery and tax guide</a>). We found no HMRC guidance on reclaiming VAT on wigs imported this way. An online wig can still make sense as a spare, or for a style the NHS service does not offer.</p>
+
+<h2>Charities and other help</h2>
+<ul>
+<li><b>The Little Princess Trust</b> gives free real-hair wigs to children and young people up to 24 in the UK and Ireland who have lost their hair to cancer treatment, and to other hair loss conditions when possible.</li>
+<li><b>NHS Low Income Scheme:</b> Macmillan notes that an HC2 or HC3 certificate can help with the cost of wigs.</li>
+<li><b>Macmillan grants</b> are no longer a national service; they now run only as a local trial in some areas.</li>
+<li><b>Alopecia UK</b> gives information and campaigns for fair NHS wig provision; we found no wig funding on its site.</li>
+</ul>
+
+<h2>What we could not confirm</h2>
+<ul>
+<li>Whether a prescription prepayment certificate (PPC) covers wigs: it is not on the wig exemption list, but no official sentence says so outright. Ask your wig service.</li>
+<li>Voucher amounts at trusts other than Worcestershire: ask your own hospital.</li>
+<li>Whether the Mark Glenn ruling has been appealed, or HMRC guidance updated since.</li>
+</ul>
+"""
+
+UK_FAQ = [
+    ("Are NHS wigs free for cancer patients?",
+     "In Scotland, Wales and Northern Ireland, yes. In England, not automatically: the cancer prescription exemption does not cover wigs, so you pay £80.15 for a synthetic wig unless you are exempt for another reason, such as being an inpatient, under 16, or on an HC2 certificate."),
+    ("How much does an NHS wig cost in England in 2026?",
+     "From April 2026: £80.15 for a stock synthetic wig, £212.35 for a partial human hair wig and £310.55 for a full made-to-order human hair wig, unless you are exempt."),
+    ("Can I get a wig on the NHS for alopecia?",
+     "It depends on where you live. In England local NHS bodies decide, commonly two synthetic wigs a year where funded, and some areas fund none (Alopecia UK). In Scotland, Wales and Northern Ireland NHS wigs are free."),
+    ("Do I pay VAT on a wig for hair loss?",
+     "Not if the seller zero-rates it: wigs for people who are chronically sick or disabled can be VAT-free, but you sign a declaration at the time of sale, and Macmillan says the VAT cannot be claimed back later."),
+    ("Will the NHS pay me back for a wig I bought online?",
+     "We found no NHS rule that reimburses a wig you buy independently. NHS wigs are supplied through a hospital, an approved supplier or a voucher, and some trusts say costs paid before approval cannot be recovered."),
+]
+
+ARTICLES += [
+    dict(
+        key="coverage", region="en-US",
+        slug="insurance-wig-coverage-united-states",
+        title="Does insurance cover wigs in the US? Medicare, cranial prosthesis, state laws",
+        h1="Does insurance pay for a wig in the United States?",
+        desc="Medicare, Medicare Advantage, private insurance and the cranial prosthesis code A9282, the nine state laws, the IRS rule, HSA and FSA, and free wig programmes. Checked on official sources.",
+        lede="A wig for medical hair loss can cost hundreds of dollars, and the rules on who pays are spread across Medicare manuals, insurance policies, state laws and the tax code. Here is what each one actually says, checked on the official texts on 5 December 2026.",
+        body=US_BODY, faq=US_FAQ,
+        sources=src("mgov_pros", "cms_bp", "cms_mc4", "naaf_reimb", "acs_wig", "bcbsvt", "mn", "md", "de", "mo", "mn_report", "jaad",
+                    "irs502", "irs969", "acs_everyou", "ebeauty", "wfk", "cwhl"),
+        shop=[("Short pixie wigs", "pixie cut wig human hair"), ("Bob wigs", "bob wig human hair"), ("Glueless wigs", "glueless wig human hair"),
+              ("Hair toppers", "hair topper human hair"), ("Wig grip bands", "wig grip band"), ("Wig liners", "wig cap liner")],
+    ),
+    dict(
+        key="coverage", region="en-GB",
+        slug="nhs-wig-uk",
+        title="NHS wigs in 2026: charges, who gets one free, VAT relief",
+        h1="NHS wigs and VAT relief in the UK",
+        desc="What an NHS wig costs in England from April 2026, who gets one free, why the cancer exemption certificate does not cover wigs, free wigs in Scotland, Wales and Northern Ireland, and VAT-free wigs.",
+        lede="If you are losing your hair to cancer treatment or alopecia, the NHS may provide a wig, free or for a set charge, depending on where you live and your circumstances. These are the rules, checked on NHS, HMRC and hospital pages on 5 December 2026.",
+        body=UK_BODY, faq=UK_FAQ,
+        sources=src("hc11", "nhsbsa_wigs", "uclh", "cuh", "worcs", "auk_nhs", "wales", "wihb", "ni", "mac_wig", "vat7017", "vrdp", "glenn",
+                    "mac_grants", "mac_benefits", "lpt"),
+        shop=[("Short pixie wigs", "pixie cut wig human hair"), ("Bob wigs", "bob wig human hair"), ("Wigs with bangs", "wig with bangs human hair"),
+              ("Hats with hair attached", "hat with hair attached"), ("Wig grip bands", "wig grip band"), ("Wig liners", "wig cap liner")],
+    ),
+]
