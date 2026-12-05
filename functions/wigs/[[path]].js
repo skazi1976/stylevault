@@ -148,6 +148,24 @@ function answer(st, one, t) {
     + ` (${main[1][4]} best-selling listings, ${money(main[1][2])} to ${money(main[1][3])}), for delivery to the US.`
     + (rest ? ` A ${rest}.` : "");
 }
+// Price over time (ae-hair-search /sv/lenhist, one row a day since 2026-12-03). A single texture has 3-8 listings per
+// length and jumps from day to day, so nothing is said until there are 14 days, and then only the average of the first
+// week against the average of the last week, at 24 inches. Before that the function returns "" and the page says nothing.
+const TREND_MIN_DAYS = 14, TREND_LEN = 24;
+function trend(h, pxSlug) {
+  const ser = h && h.styles && h.styles[pxSlug];
+  const i = h && h.lens ? h.lens.indexOf(TREND_LEN) : -1;
+  if (!ser || i < 0) return "";
+  const days = Object.keys(ser).sort();
+  if (days.length < TREND_MIN_DAYS) return "";
+  const avg = (ds) => { const v = ds.map((d) => (ser[d] || [])[i]).filter((x) => x > 0); return v.length >= 5 ? v.reduce((a, b) => a + b, 0) / v.length : null; };
+  const a = avg(days.slice(0, 7)), b = avg(days.slice(-7));
+  if (!a || !b) return "";
+  const pct = Math.round(((b - a) / a) * 100);
+  const span = `the week starting ${esc(day(days[0] + "T12:00:00Z"))} (${money(a)}) and the week ending ${esc(day(days[days.length - 1] + "T12:00:00Z"))} (${money(b)})`;
+  return pct === 0 ? ` Averaged over a week, the typical ${TREND_LEN}-inch price did not change between ${span}.`
+    : ` Averaged over a week, the typical ${TREND_LEN}-inch price went ${pct > 0 ? "up" : "down"} ${Math.abs(pct)}% between ${span}.`;
+}
 function hubTable(px) {
   const rows = Object.entries(STYLES).filter(([, s]) => s.px && px.styles[s.px]).map(([slug, s]) => {
     const st = px.styles[s.px];
@@ -175,9 +193,10 @@ export async function onRequestGet({ request, next }) {
 
   const s = STYLES[slug];
   if (!s) return page;
-  const [px, d] = await Promise.all([
+  const [px, d, hist] = await Promise.all([
     s.px ? getJson(API + "/sv/lenpx") : Promise.resolve(null),
     getJson(API + "/search?acct=sv&q=" + encodeURIComponent(s.q) + (cc ? "&country=" + encodeURIComponent(cc) : "")),
+    s.px ? getJson(API + "/sv/lenhist") : Promise.resolve(null),
   ]);
   const st = px && px.styles && s.px ? px.styles[s.px] : null;
   const ps = ((d && d.products) || []).filter((p) => p && p.title && p.image && p.affiliate_url && Number(p.price) > 0);
@@ -185,7 +204,7 @@ export async function onRequestGet({ request, next }) {
   let rw = new HTMLRewriter();
   if (st && st.rows && st.rows.length) {
     rw = rw.on("#len-table", { element(e) { e.setInnerContent(lenTable(st, s.one, px.t), { html: true }); } })
-      .on("#px-answer", { element(e) { const a = answer(st, s.one, px.t); if (a) e.setInnerContent(a, { html: true }); } });
+      .on("#px-answer", { element(e) { const a = answer(st, s.one, px.t); if (a) e.setInnerContent(a + trend(hist, s.px), { html: true }); } });
   }
   if (ps.length) {
     const where = d.country ? " for delivery to " + d.country : "";
